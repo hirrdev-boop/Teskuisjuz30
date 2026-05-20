@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Quiz Hafalan Juz 30 | Ujian Surah-Surah Pendek</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', 'Roboto', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef2f7 0%, #d9e4ec 100%);
+            padding: 2rem 1rem;
+            min-height: 100vh;
+        }
+
+        /* container utama */
+        .quiz-container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* header islami */
+        .hero {
+            background: linear-gradient(135deg, #0b3b2f, #1a6d5e);
+            padding: 1.8rem 2rem;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 1.8rem;
+            letter-spacing: -0.3px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 span {
+            background: #f9b43a;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            color: #1e2f2a;
+        }
+
+        .hero p {
+            margin-top: 12px;
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        /* form nama */
+        .name-section {
+            background: #fffbf0;
+            padding: 1.2rem 2rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .input-group label {
+            font-weight: 700;
+            color: #1e3a3a;
+            font-size: 1.05rem;
+            background: #e9f3f0;
+            padding: 6px 14px;
+            border-radius: 40px;
+        }
+
+        #nama {
+            border: 1px solid #cbd5e1;
+            border-radius: 60px;
+            padding: 12px 20px;
+            width: 260px;
+            font-size: 1rem;
+            background: white;
+            outline: none;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        #nama:focus {
+            border-color: #1a6d5e;
+            box-shadow: 0 0 0 3px rgba(26,109,94,0.2);
+        }
+
+        /* area pertanyaan */
+        .questions-area {
+            padding: 2rem 2rem 1.5rem;
+            background: #ffffff;
+        }
+
+        .quiz-title {
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: #0b3b2f;
+            border-left: 6px solid #f9b43a;
+            padding-left: 18px;
+            margin-bottom: 1.8rem;
+        }
+
+        /* card soal */
+        .question-card {
+            background: #fefcf7;
+            border-radius: 28px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+            border: 1px solid #f0ede5;
+        }
+
+        .question-text {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #1e2f2a;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .q-number {
+            background: #1a6d5e;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            row-gap: 12px;
+            margin-top: 6px;
+        }
+
+        .option-item {
+            flex: 1 1 220px;
+            background: white;
+            border-radius: 50px;
+            padding: 6px 12px 6px 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.1s;
+            cursor: pointer;
+            border: 1px solid #e2e4e8;
+        }
+
+        .option-item:hover {
+            background: #eef9f5;
+            border-color: #9bc9bf;
+        }
+
+        input[type="radio"] {
+            accent-color: #1a6d5e;
+            width: 18px;
+            height: 18px;
+            margin-left: 6px;
+            cursor: pointer;
+        }
+
+        .option-text {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #2c3e3a;
+            letter-spacing: -0.2px;
+        }
+
+        /* tombol aksi */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 20px 2rem 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #1e3a3a;
+            color: white;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        button#submitQuiz {
+            background: #0f5b4b;
+        }
+
+        button#submitQuiz:hover {
+            background: #094234;
+            transform: scale(1.02);
+        }
+
+        button#resetQuiz {
+            background: #495e5a;
+        }
+
+        button#resetQuiz:hover {
+            background: #2f4540;
+        }
+
+        /* hasil */
+        .result-section {
+            background: #eef3f0;
+            margin: 0 2rem 2rem 2rem;
+            border-radius: 1.8rem;
+            padding: 1.2rem 1.8rem;
+            display: none;
+            border-left: 6px solid #f9b43a;
+        }
+
+        .result-section.show {
+            display: block;
+            animation: fadeSlide 0.4s ease;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .score-badge {
+            background: #1a6d5e;
+            color: white;
+            border-radius: 50px;
+            padding: 4px 16px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .final-score {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0b3b2f;
+        }
+
+        .feedback {
+            margin-top: 12px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .details-link {
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: #2c5a4f;
+            cursor: pointer;
+            text-decoration: underline;
+            display: inline-block;
+        }
+
+        .per-question-detail {
+            margin-top: 20px;
+            background: #fef9e6;
+            border-radius: 28px;
+            padding: 12px 18px;
+            font-size: 0.85rem;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .per-question-detail.show {
+            display: block;
+        }
+
+        .detail-item {
+            padding: 8px 0;
+            border-bottom: 1px dashed #ccd7cf;
+        }
+
+        .correct {
+            color: #1b7e3b;
+            font-weight: bold;
+        }
+
+        .wrong {
+            color: #b13a3a;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            padding: 1.5rem;
+            color: #5f736e;
+            background: #f6f9f7;
+            border-top: 1px solid #dcebe5;
+        }
+
+        @media (max-width: 700px) {
+            .quiz-container {
+                border-radius: 1.5rem;
+            }
+            .questions-area {
+                padding: 1.5rem;
+            }
+            .option-item {
+                flex: 1 1 100%;
+            }
+            .name-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .input-group {
+                justify-content: space-between;
+            }
+            #nama {
+                width: 100%;
+            }
+        }
+
+        .warning-msg {
+            color: #c2412c;
+            background: #fff0ed;
+            padding: 8px 15px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div class="hero">
+        <h1>📖 Hafalan Juz 30 <span>10 Soal ✨</span></h1>
+        <p>Uji pemahamanmu tentang surah-surah pendek & isi kandungan Juz ‘Amma</p>
+    </div>
+
+    <div class="name-section">
+        <div class="input-group">
+            <label>🖊️ Nama Santri</label>
+            <input type="text" id="nama" placeholder="Masukkan nama lengkap..." autocomplete="off">
+        </div>
+        <div style="font-size: 0.8rem; color:#2c664f;">📌 Setiap soal bernilai <strong>5 poin</strong> | Total 50</div>
+    </div>
+
+    <div class="questions-area">
+        <div class="quiz-title">✨ Soal Pilihan Ganda ✨</div>
+        <div id="questionsContainer"></div>
+    </div>
+
+    <div class="action-buttons">
+        <button id="submitQuiz">✅ Kirim Jawaban</button>
+        <button id="resetQuiz">🔄 Reset Semua</button>
+    </div>
+
+    <div id="resultBox" class="result-section">
+        <div class="score-badge">📊 HASIL UJIAN</div>
+        <div id="resultContent"></div>
+        <div id="toggleDetailBtn" class="details-link">📋 Lihat rincian jawaban</div>
+        <div id="detailAnswers" class="per-question-detail"></div>
+    </div>
+
+    <footer>
+        🌙 Juz 30 - Surah An-Naba' hingga An-Nas | Semoga bermanfaat
+    </footer>
+</div>
+
+<script>
+    // Data soal : surah dan wawasan Juz 30 (pilihan ganda)
+    const questionsData = [
+        {
+            text: "Surah apakah yang artinya 'Hari Kiamat' dan termasuk surah yang menggetarkan hati?",
+            options: ["Al-Qari'ah", "At-Takwir", "Al-Infithar", "Al-Qiyamah"],
+            correct: "a"
+        },
+        {
+            text: "Surah Al-Fil menceritakan pasukan bergajul yang hendak menghancurkan Ka'bah, dipimpin oleh?",
+            options: ["Namrud", "Abrahah", "Fir'aun", "Abu Jahal"],
+            correct: "b"
+        },
+        {
+            text: "Arti dari surah Al-Kautsar adalah?",
+            options: ["Nikmat yang banyak", "Sungai di surga", "Karunia Allah", "Pemberian yang mulia"],
+            correct: "a"
+        },
+        {
+            text: "Surah Al-Ma'un memperingatkan tentang orang yang mendustakan agama dengan ciri-ciri?",
+            options: ["Menghardik anak yatim", "Tidak mendorong memberi makan miskin", "Riya' dalam shalat", "Semua benar"],
+            correct: "d"
+        },
+        {
+            text: "Setelah Allah memberi karunia Al-Kautsar, perintah langsung yang disebut adalah?",
+            options: ["Shalat dan berkurban", "Perbanyak sedekah", "Puasa Arafah", "Baca tasbih"],
+            correct: "a"
+        },
+        {
+            text: "Prinsip toleransi beragama yang ditegaskan dalam surah Al-Kafirun adalah?",
+            options: ["Aku tidak akan menyembah sesembahanmu", "Kamu tidak akan menyembah Tuhanku", "Bagimu agamamu dan bagiku agamaku", "Aku bukan penyembah berhala"],
+            correct: "c"
+        },
+        {
+            text: "Surah An-Nasr mengabarkan akan datangnya pertolongan Allah dan kemenangan, yang juga menandakan?",
+            options: ["Manusia masuk Islam berbondong-bondong", "Kekalahan total Quraisy", "Perintah hijrah ke Madinah", "Tidak akan ada lagi peperangan"],
+            correct: "a"
+        },
+        {
+            text: "Dalam surah Al-Lahab, istri Abu Lahab digambarkan sebagai pembawa kayu bakar (hammalat al-hatab). Ini menunjukkan?",
+            options: ["Pembawa kayu bakar", "Penyebar fitnah", "Pengumpul harta riba", "Penghina Rasul"],
+            correct: "a"
+        },
+        {
+            text: "Surah Al-Ikhlas (Qul huwallahu ahad) menjelaskan inti keimanan, yaitu?",
+            options: ["Tauhid & keesaan Allah", "Kisah kelahiran Nabi", "Mukjizat para nabi", "Keutamaan shalat malam"],
+            correct: "a"
+        },
+        {
+            text: "Surah Al-Falaq dan An-Nas (Al-Mu'awwidzatain) berisi perlindungan dari?",
+            options: ["Kejahatan makhluk dan bisikan setan", "Api neraka", "Kemiskinan", "Fitnah Dajjal"],
+            correct: "a"
+        }
+    ];
+
+    // menyimpan ref container
+    const container = document.getElementById('questionsContainer');
+    let currentRadios = []; // untuk keperluan reset dan pengecekan opsional
+
+    // render semua soal dari data
+    function renderQuestions() {
+        container.innerHTML = '';
+        currentRadios = [];
+        for (let i = 0; i < questionsData.length; i++) {
+            const q = questionsData[i];
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question-card';
+            
+            // header nomor soal
+            const qHeader = document.createElement('div');
+            qHeader.className = 'question-text';
+            qHeader.innerHTML = `<span class="q-number">${i+1}</span> <span>${q.text}</span>`;
+            questionDiv.appendChild(qHeader);
+            
+            // options container
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options';
+            
+            const optionLetters = ['a', 'b', 'c', 'd'];
+            // buat radio group name unik
+            const groupName = `q${i}`;
+            
+            optionLetters.forEach((letter, idx) => {
+                const optionText = q.options[idx];
+                const label = document.createElement('label');
+                label.className = 'option-item';
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = groupName;
+                radio.value = letter;
+                radio.setAttribute('data-qidx', i);
+                const span = document.createElement('span');
+                span.className = 'option-text';
+                span.innerText = `${letter.toUpperCase()}. ${optionText}`;
+                label.appendChild(radio);
+                label.appendChild(span);
+                optionsDiv.appendChild(label);
+                // simpan radio untuk kemudahan reset
+                if (!currentRadios[i]) currentRadios[i] = [];
+                currentRadios[i].push(radio);
+            });
+            questionDiv.appendChild(optionsDiv);
+            container.appendChild(questionDiv);
+        }
+    }
+
+    // mereset semua pilihan radio & hasil, juga nama opsional tapi lebih baik nama tidak direset agar cepat
+    function resetQuiz() {
+        // reset semua radio
+        if (currentRadios) {
+            for (let i = 0; i < currentRadios.length; i++) {
+                const radios = currentRadios[i];
+                if (radios) {
+                    radios.forEach(radio => {
+                        radio.checked = false;
+                    });
+                }
+            }
+        }
+        // hilangkan tampilan hasil
+        const resultDiv = document.getElementById('resultBox');
+        resultDiv.classList.remove('show');
+        // kosongkan detail & result content
+        document.getElementById('resultContent').innerHTML = '';
+        document.getElementById('detailAnswers').innerHTML = '';
+        document.getElementById('detailAnswers').classList.remove('show');
+        // optional: jika ingin membersihkan field nama (tidak wajib, biarkan jika ingin mempertahankan)
+        // tetapi agar fresh bisa di kosongkan? sesuai kebutuhan, lebih baik nama tidak direset otomatis (user bisa hapus manual)
+        // namun tombol reset tidak menghapus nama (kebanyakan user ingin ulang jawaban saja)
+        // jangan hapus nama agar tidak mengganggu
+        // tapi bisa ditambahkan peringatan: nama tidak dihapus.
+        // kita bisa fokus reset jawaban saja
+    }
+
+    // fungsi untuk cek semua jawaban
+    function evaluateQuiz() {
+        const namaInput = document.getElementById('nama');
+        const nama = namaInput.value.trim();
+        if (nama === "") {
+            alert("✏️ Silakan masukkan nama anda terlebih dahulu!");
+            namaInput.focus();
+            return false;
+        }
+        
+        // kumpulkan jawaban user
+        let userAnswers = [];
+        let allAnswered = true;
+        for (let i = 0; i < questionsData.length; i++) {
+            const radios = currentRadios[i];
+            let selectedVal = null;
+            if (radios) {
+                for (let r of radios) {
+                    if (r.checked) {
+                        selectedVal = r.value;
+                        break;
+                    }
+                }
+            }
+            if (!selectedVal) {
+                allAnswered = false;
+                break;
+            }
+            userAnswers.push(selectedVal);
+        }
+        
+        if (!allAnswered) {
+            alert("⚠️ Perhatian! Masih ada soal yang belum dijawab. Lengkapi semua 10 soal ya.");
+            return false;
+        }
+        
+        // hitung skor
+        let correctCount = 0;
+        let detailPerQuestion = [];
+        for (let i = 0; i < questionsData.length; i++) {
+            const userAns = userAnswers[i];
+            const correctAns = questionsData[i].correct;
+            const isCorrect = (userAns === correctAns);
+            if (isCorrect) correctCount++;
+            // simpan untuk rincian
+            detailPerQuestion.push({
+                number: i+1,
+                question: questionsData[i].text,
+                userChoice: userAns,
+                correctChoice: correctAns,
+                isCorrect: isCorrect,
+                options: questionsData[i].options
+            });
+        }
+        
+        const totalScore = correctCount * 5;  // maks 50
+        const percentage = (totalScore / 50) * 100;
+        
+        // menampilkan hasil
+        const resultContentDiv = document.getElementById('resultContent');
+        let messageGrade = "";
+        if (percentage >= 80) messageGrade = "🏆 Luar biasa! Hafalanmu sangat kuat. Pertahankan!";
+        else if (percentage >= 60) messageGrade = "📚 Bagus! Tingkatkan lagi hafalan surat pendekmu.";
+        else if (percentage >= 40) messageGrade = "🌱 Semangat! Perbanyak murojaah yaa.";
+        else messageGrade = "💪 Jangan menyerah, mulai hafalan dari surat An-Nas & coba lagi!";
+        
+        resultContentDiv.innerHTML = `
+            <div class="final-score">✨ Skor: ${totalScore} / 50 ✨</div>
+            <div style="margin: 10px 0;">🎯 Jawaban benar : ${correctCount} dari 10 soal</div>
+            <div class="feedback"><strong>${nama}</strong>, ${messageGrade}</div>
+            <div style="margin-top: 10px; font-size:0.9rem;">⭐ Setiap soal bernilai 5 poin ⭐</div>
+        `;
+        
+        // Buat rincian jawaban (per soal)
+        const detailContainer = document.getElementById('detailAnswers');
+        detailContainer.innerHTML = '';
+        detailPerQuestion.forEach(d => {
+            const userLetter = d.userChoice.toUpperCase();
+            const correctLetter = d.correctChoice.toUpperCase();
+            let userAnswerText = "";
+            let correctAnswerText = "";
+            // ambil teks jawaban dari options
+            const idxUser = ['a','b','c','d'].indexOf(d.userChoice);
+            const idxCorrect = ['a','b','c','d'].indexOf(d.correctChoice);
+            if (idxUser !== -1) userAnswerText = d.options[idxUser];
+            if (idxCorrect !== -1) correctAnswerText = d.options[idxCorrect];
+            
+            const statusHtml = d.isCorrect ? 
+                `<span class="correct">✓ Benar</span>` : 
+                `<span class="wrong">✗ Salah (Jawaban benar: ${correctLetter}. ${correctAnswerText})</span>`;
+            
+            const detailItem = document.createElement('div');
+            detailItem.className = 'detail-item';
+            detailItem.innerHTML = `
+                <strong>Soal ${d.number}:</strong> ${d.question}<br>
+                <span style="font-size:0.85rem;">👉 Jawaban anda: ${userLetter}. ${userAnswerText}<br>
+                ${statusHtml}</span>
+            `;
+            detailContainer.appendChild(detailItem);
+        });
+        
+        // Tampilkan result section
+        const resultBox = document.getElementById('resultBox');
+        resultBox.classList.add('show');
+        // reset detail view (sembunyikan terlebih dahulu)
+        const detailAnswersDiv = document.getElementById('detailAnswers');
+        detailAnswersDiv.classList.remove('show');
+        return true;
+    }
+    
+    // Toggle rincian jawaban
+    function toggleDetail() {
+        const detailDiv = document.getElementById('detailAnswers');
+        if (detailDiv.classList.contains('show')) {
+            detailDiv.classList.remove('show');
+            document.getElementById('toggleDetailBtn').innerHTML = "📋 Lihat rincian jawaban";
+        } else {
+            // pastikan detail sudah diisi (jika result ditampilkan)
+            if (detailDiv.innerHTML.trim() !== "") {
+                detailDiv.classList.add('show');
+                document.getElementById('toggleDetailBtn').innerHTML = "🙈 Sembunyikan rincian";
+            } else {
+                alert("Belum ada hasil ujian, silakan kirim jawaban terlebih dahulu.");
+            }
+        }
+    }
+    
+    // event listeners & inisialisasi
+    document.addEventListener('DOMContentLoaded', () => {
+        renderQuestions();
+        
+        // tombol submit
+        const submitBtn = document.getElementById('submitQuiz');
+        submitBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            evaluateQuiz();
+            // setelah evaluasi, pastikan tombol toggle berfungsi
+            const detailDiv = document.getElementById('detailAnswers');
+            if (detailDiv.innerHTML.trim() !== "") {
+                // jika sudah ada isi, biarkan toggle logic
+            }
+        });
+        
+        // tombol reset
+        const resetBtn = document.getElementById('resetQuiz');
+        resetBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            resetQuiz();
+            // sembunyikan result box
+            const resultBox = document.getElementById('resultBox');
+            resultBox.classList.remove('show');
+            document.getElementById('resultContent').innerHTML = '';
+            document.getElementById('detailAnswers').innerHTML = '';
+            document.getElementById('detailAnswers').classList.remove('show');
+            // optional: reset toggle text
+            document.getElementById('toggleDetailBtn').innerHTML = "📋 Lihat rincian jawaban";
+        });
+        
+        // toggle detail jawaban
+        const toggleBtn = document.getElementById('toggleDetailBtn');
+        toggleBtn.addEventListener('click', () => {
+            toggleDetail();
+        });
+        
+        // validasi tambahan saat enter pada nama tidak masalah
+        const namaField = document.getElementById('nama');
+        namaField.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                submitBtn.click();
+            }
+        });
+    });
+</script>
+</body>
+</html>
+```
